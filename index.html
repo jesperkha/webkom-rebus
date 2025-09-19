@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Escape Party Treasure Hunt</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-900 text-white flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold mb-6">Webkom Rebus</h1>
+            <div id="riddle-container">
+                <!-- Riddle and input will be inserted dynamically -->
+            </div>
+        </div>
+
+        <script>
+            // Array of riddles and their corresponding codes
+            const riddles = [
+                { question: "Vi starter enkelt. Hvor mange medlemmer er det i Webkom?", answer: "12" },
+                { question: "Ok, men hvor mange medlemmer har det vært totalt?", answer: "30" },
+                { question: "Hva er summen av alle bussnummer som stopper ved Gyldenpris Nord?", answer: "55" },
+                {
+                    question: "Finn ut hvem som har hvilken fun fact og skriv bokstavene i samme rekkefølge.",
+                    answer: "uxrmqt",
+                },
+                { question: "Det er Halloweenfest snart. Når starter den? (skriv som xx:xx)", answer: "20:00" },
+                { question: "Noen medlemmer har en del av en gåte. Hva er svaret?", answer: "mars" },
+            ];
+
+            let currentRiddleIndex = 0;
+
+            const riddleContainer = document.getElementById("riddle-container");
+
+            function loadRiddle(index) {
+                if (index >= riddles.length) {
+                    window.location.href = "/win.html";
+                    return;
+                }
+                const riddle = riddles[index];
+                riddleContainer.innerHTML = `
+        <p class="text-base sm:text-lg mb-4">${riddle.question}</p>
+        <input id="code-input" type="text" placeholder="Svar" class="w-full p-2 mb-4 rounded bg-gray-700 text-white focus:outline-none text-center" />
+        <button onclick="checkCode()" class="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">Send</button>
+        <p id="error-msg" class="text-red-500 mt-4 hidden">Feil svar...</p>
+      `;
+            }
+
+            function checkCode() {
+                const input = document.getElementById("code-input").value.trim();
+                const errorMsg = document.getElementById("error-msg");
+                if (input === riddles[currentRiddleIndex].answer) {
+                    currentRiddleIndex++;
+                    loadRiddle(currentRiddleIndex);
+                } else {
+                    errorMsg.classList.remove("hidden");
+                }
+            }
+
+            // Load the first riddle on page load
+            loadRiddle(currentRiddleIndex);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Escape Room - You Win!</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body
+        class="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-700 via-indigo-700 to-blue-800 text-white relative overflow-hidden"
+    >
+        <!-- Confetti dots background -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div
+                class="w-full h-full bg-[radial-gradient(circle,rgba(255,255,255,0.25)_1px,transparent_1px)] [background-size:16px_16px] sm:[background-size:20px_20px]"
+            ></div>
+        </div>
+
+        <!-- Win Card -->
+        <div
+            class="relative z-10 bg-white/10 backdrop-blur-md p-6 sm:p-10 rounded-2xl shadow-xl text-center w-11/12 max-w-md"
+        >
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4 sm:mb-6">🎉 Dere klarte det! 🎉</h1>
+            <p class="text-base sm:text-lg mb-6 sm:mb-8">
+                Gratulerer nye webkom rekrutter med vel overstått rebus/escape room. Gå nå ut i stua for videre
+                serimoni.
+            </p>
+        </div>
+    </body>
+</html>
